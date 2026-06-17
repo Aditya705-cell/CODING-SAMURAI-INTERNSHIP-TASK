@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos AI | Quantum Focus Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="custom-alert-overlay" class="hidden">
+        <div class="custom-alert-box">
+            <h3 id="alert-title">CRITICAL ERROR</h3>
+            <p id="alert-message">Action requires system calibration initialization.</p>
+            <button class="btn-action" style="padding: 0.6rem 2rem; font-size: 0.9rem;" onclick="closeCustomAlert()">Acknowledge</button>
+        </div>
+    </div>
+
+    <div id="landing-view" class="page-view">
+        <header class="navbar">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Chronos AI
+            </div>
+            <nav class="nav-links">
+                <a href="#simulator">Interactive Sync</a>
+                <a href="#signup">Get Started</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Optimize Your Focus, <span>Effortlessly</span></h1>
+                <p>Chronos AI analyzes your physiological work habits to automate schedules, eliminate peripheral distractions, and reclaim up to 2 hours of peak daily output.</p>
+                <a href="#signup" class="btn-action">Synchronize Your Mind</a>
+            </section>
+
+            <section id="simulator" class="simulator-section">
+                <div class="simulator-container">
+                    
+                    <div class="simulator-controls">
+                        <h2>Quantum Sync Terminal</h2>
+                        <p>Simulate Chronos AI's dynamic node frequency algorithm. Watch how syncing higher clock rates binds peripheral focus channels into deep cognitive focus flows.</p>
+                        
+                        <div class="control-group">
+                            <label for="frequency">Target Focus Clock <span><span id="freq-val">3.0</span> GHz</span></label>
+                            <input type="range" id="frequency" min="1" max="10" value="3" step="0.1">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="nodes">Neural Nodes Linked <span><span id="nodes-val">15</span> Nodes</span></label>
+                            <input type="range" id="nodes" min="5" max="50" value="15">
+                        </div>
+                        
+                        <button id="optimize-btn" class="btn-action" style="width: 100%; border-radius: 8px; margin-top: 0.5rem;">Optimize System State</button>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="quantumCore"></canvas>
+                        <div class="system-status">
+                            SYSTEM NODE MATRIX: <span id="status-text">STABLE CONFIG</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="signup" class="signup-section">
+                <h2>Unlock the Neural Interface</h2>
+                <p>Connect your primary workstation core. Enter a valid node email address below to immediately boot your Chronos Core Sync Dashboard.</p>
+                
+                <form class="signup-form" id="neural-signup-form" onsubmit="handleRegistration(event)">
+                    <input type="email" id="user-email" placeholder="Enter secure neural email..." required autocomplete="off">
+                    <button type="submit" class="btn-signup">Establish Direct Sync Port</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div id="loader-view" class="page-view hidden">
+        <div class="ring-container">
+            <div class="loading-ring"></div>
+        </div>
+        <div class="loader-title">CALIBRATING NEURAL CHANNELS</div>
+        <div class="loader-subtitle">Syncing uplink node <span id="loading-email-display" style="color:var(--accent-purple)">node</span>...</div>
+    </div>
+
+    <div id="dashboard-view" class="page-view hidden">
+        <div class="dashboard-container">
+            
+            <header class="dash-header">
+                <div class="dash-welcome">
+                    <p>UPLINK ESTABLISHED // CORE SYNC ACTIVE</p>
+                    <h1>Welcome, Operator <span id="operator-id">User</span></h1>
+                </div>
+                <div class="sys-mode-badge" id="binaural-status-badge">BINAURAL ISOLATION: SHIELD INACTIVE</div>
+            </header>
+
+            <div class="dash-grid">
+                
+                <div class="dash-card">
+                    <h2>Auditory Shield Synthesizer</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        Boot our synthetic Auditory Core. It triggers precise binaural carrier tones directly into your headphones to sync brainwaves into high-focus Deep Alpha frequencies.
+                    </p>
+
+                    <div class="sound-synthesizer">
+                        <span style="font-family: monospace; font-size: 0.8rem; color: var(--accent-cyan)">LIVE OSCILLATOR OSC-1</span>
+                        
+                        <div class="wave-container" id="visual-wave">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+
+                        <div class="synth-controls">
+                            <button id="synth-play-btn" class="btn-synth" onclick="toggleAuditoryShield()">Activate Deep Work Carrier Waves</button>
+                        </div>
+                    </div>
+
+                    <div class="status-container">
+                        <div class="status-item">
+                            <span class="label">Carrier Freq</span>
+                            <span class="value">140 Hz</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Offset Beat</span>
+                            <span class="value" style="color: var(--accent-cyan)">+4 Hz (Theta)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h2>AI Priority Matrix Node</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        Add your current system queues. Chronos AI automatically buffers and sequences tasks based on cognitive energy weights.
+                    </p>
+
+                    <div class="task-input-row">
+                        <input type="text" id="task-title" placeholder="Queue new objective detail..." onkeydown="if(event.key === 'Enter') addTask()">
+                        <button class="btn-add-task" onclick="addTask()">Sync Task</button>
+                    </div>
+
+                    <div id="empty-state" class="task-empty">
+                        No active priorities. Initialize queues using the input field above.
+                    </div>
+
+                    <ul class="task-list" id="active-task-list">
+                        </ul>
+
+                    <button id="ai-optimize-btn" class="btn-ai-action" onclick="optimizePrioritiesWithAI()">✨ AI Micro-Prioritizer</button>
+                    
+                    <div id="ai-task-loading" class="loader-inline hidden" style="margin-top: 1rem;">
+                        <div class="spinner-inline"></div>
+                        <span>Structuring optimal neural breakdown...</span>
+                    </div>
+
+                    <div id="ai-task-result" class="ai-result-panel hidden">
+                        <h3>OPTIMIZED QUEUE PROTOCOLS</h3>
+                        <div id="ai-task-content" style="color: var(--text-muted); font-size: 0.85rem;"></div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+                        <span style="color: var(--text-muted);">Matrix Buffers: <strong id="task-count" style="color: var(--accent-cyan)">0</strong></span>
+                        <a href="#" onclick="logout()" style="color: var(--accent-pink); text-decoration: none; font-weight: bold;">Terminate Neural Sync</a>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h2>Cognitive Alignment Center</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        Experiencing a system slowdown? Prompt the Neural Coach with your current cognitive block to synthesize a target alignment routine.
+                    </p>
+
+                    <textarea id="coach-input" class="coach-textarea" placeholder="E.g., Feeling severe burnout, distracted by messaging pings, or experiencing creative friction..."></textarea>
+                    
+                    <button class="btn-action" style="width: 100%; border-radius: 8px; font-size: 0.9rem; padding: 0.8rem;" onclick="consultCoachAI()">✨ Align Focus Core</button>
+
+                    <div id="ai-coach-loading" class="loader-inline hidden" style="margin-top: 1rem;">
+                        <div class="spinner-inline"></div>
+                        <span>Mapping mental telemetry...</span>
+                    </div>
+
+                    <div id="ai-coach-result" class="ai-result-panel hidden">
+                        <h3>COGNITIVE FLOW RE-ALIGNMENT</h3>
+                        <div id="ai-coach-content" style="color: var(--text-muted); font-size: 0.85rem;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Chronos AI Inc. // Simulated Quantum Ecosystem Prototype.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
