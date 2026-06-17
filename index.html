@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">MyPortfolio</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" class="toggle-btn">🌙 Mode</button>
+        </nav>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container about-container">
+            <div class="about-text">
+                <h1>Hi, I'm a Developer</h1>
+                <p>Welcome to my portfolio! I am passionate about building clean, efficient, and user-friendly web applications. I specialize in turning complex ideas into elegant digital solutions using foundational front-end technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <h3>Project</h3>
+                    <p>A crop recommendation system using AI to suggest the best crops for a given set of conditions.</p>
+                    <a href="https://github.com/Aditya705-cell/Crop-Recommendation-using-AI" class="project-link">View Project &rarr;</a>
+                    <button class="details-btn" data-title="Crop Recommendation" data-desc="A crop recommendation system using AI to suggest best crops for given conditions. Built with ML models and front-end interface." data-link="https://github.com/Aditya705-cell/Crop-Recommendation-using-AI">Details</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for project details -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <a id="modal-link" href="#" class="project-link" target="_blank">Open Repository &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="back-to-top" title="Back to top">↑</button>
+
+    <section id="contact" class="section">
+        <div class="container contact-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <form id="contact-form" class="form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" required placeholder="Your Message"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Developer Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
